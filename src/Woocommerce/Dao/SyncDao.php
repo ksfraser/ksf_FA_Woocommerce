@@ -280,6 +280,17 @@ class SyncDao
             $this->prefix
         ));
         
+        // Brand mapping table
+        $this->db->execute(sprintf(
+            "CREATE TABLE IF NOT EXISTS %swoo_brand_map (
+                brand_name VARCHAR(128) PRIMARY KEY,
+                woo_brand_id INT NOT NULL,
+                last_synced DATETIME,
+                INDEX idx_woo_brand (woo_brand_id)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+            $this->prefix
+        ));
+        
         // Sync log table
         $this->db->execute(sprintf(
             "CREATE TABLE IF NOT EXISTS %swoo_sync_log (
@@ -299,5 +310,47 @@ class SyncDao
         
         // Staging tables moved to ksf_FA_ImportStagingProcessing (generic module)
         // Local fallback tables are created on-demand by OrderStaging/CustomerStaging
+    }
+
+    /**
+     * Get WooCommerce brand ID for a brand name
+     *
+     * @since 1.0.0
+     * @param string $brandName
+     * @return int|null
+     */
+    public function getBrandMapping(string $brandName): ?int
+    {
+        $result = $this->db->query(sprintf(
+            "SELECT woo_brand_id FROM %swoo_brand_map WHERE brand_name = '%s'",
+            $this->prefix,
+            $this->db->escape($brandName)
+        ));
+        
+        return $result[0]['woo_brand_id'] ?? null;
+    }
+
+    /**
+     * Save brand mapping
+     *
+     * @since 1.0.0
+     * @param string $brandName
+     * @param int $wooBrandId
+     * @return bool
+     */
+    public function saveBrandMapping(string $brandName, int $wooBrandId): bool
+    {
+        $sql = sprintf(
+            "INSERT INTO %swoo_brand_map (brand_name, woo_brand_id, last_synced)
+             VALUES ('%s', %d, NOW())
+             ON DUPLICATE KEY UPDATE 
+                woo_brand_id = VALUES(woo_brand_id),
+                last_synced = NOW()",
+            $this->prefix,
+            $this->db->escape($brandName),
+            $wooBrandId
+        );
+        
+        return $this->db->execute($sql);
     }
 }

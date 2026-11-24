@@ -53,9 +53,16 @@ class StockItemDao
     public function getItemForSync(string $stockId): ?array
     {
         $result = $this->db->query(sprintf(
-            "SELECT stock_id, description, long_description, price, instock, weight, inactive
-             FROM %sstock_master
-             WHERE stock_id = '%s'",
+            "SELECT sm.stock_id, sm.description, sm.long_description, sm.inactive,
+                    (SELECT p.price FROM %sprices p
+                     WHERE p.stock_id = sm.stock_id
+                     ORDER BY p.sales_type_id ASC LIMIT 1) AS price,
+                    (SELECT COALESCE(SUM(m.qty), 0) FROM %sstock_moves m
+                     WHERE m.stock_id = sm.stock_id) AS instock
+             FROM %sstock_master sm
+             WHERE sm.stock_id = '%s'",
+            $this->prefix,
+            $this->prefix,
             $this->prefix,
             $this->db->escape($stockId)
         ));

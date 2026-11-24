@@ -125,7 +125,7 @@ class hooks_ksf_FA_Woocommerce extends hooks
             $path_to_root . '/modules/' . $this->module_name . '/admin/import_customers.php',
             'SA_WOOCOMMERCE_IMPORT'
         );
-        $app->add_rapp_function($externalLevel, _('WooCommerce Admin'), $path_to_root . '/modules/' . $this->module_name . '/pages/admin.php', 'SA_WOOCOMMERCE_STAGING');
+        $app->add_rapp_function($externalLevel, _('WooCommerce Admin'), $path_to_root . '/modules/' . $this->module_name . '/index.php', 'SA_WOOCOMMERCE_STAGING');
     }
 
     /**

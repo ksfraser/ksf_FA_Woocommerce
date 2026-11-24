@@ -16,6 +16,7 @@ class ProductExportService
     private $restClient;
     private $logger;
     private $db;
+    private $productAttributesActive;
     
     /**
      * @since 1.0.0
@@ -25,11 +26,13 @@ class ProductExportService
     public function __construct(
         WooRestClientInterface $restClient,
         LoggerInterface $logger,
-        DatabaseInterface $db
+        DatabaseInterface $db,
+        ?bool $productAttributesActive = null
     ) {
         $this->restClient = $restClient;
         $this->logger = $logger;
         $this->db = $db;
+        $this->productAttributesActive = $productAttributesActive;
     }
     /**
      * @since 1.0.0
@@ -51,7 +54,7 @@ class ProductExportService
             $data['description'] = $faData['long_description'];
         }
 
-        if (isset($faData['instock'])) {
+        if (isset($faData['instock']) && $data['type'] !== 'variable') {
             $stockQuantity = (int)$faData['instock'];
             $backorders = $faData['backorders'] ?? 'no';
             $backordersAllowed = $backorders === 'yes' || $backorders === 'notify';
@@ -80,6 +83,9 @@ class ProductExportService
         
         // Get shipping attributes
         $this->addShippingAttributes($stockId, $data);
+
+        // Add tax class from FA item tax types
+        $this->addTaxClass($stockId, $data);
         
         // Get product identifiers (UPC, EAN, etc.)
         $this->addProductIdentifiers($stockId, $data);
@@ -220,16 +226,63 @@ class ProductExportService
     }
 
     /**
+     * Add tax class from FA item tax types.
+     *
+     * Reads stock_master.tax_type_id and joins 0_item_tax_types to get the
+     * tax type name, then maps it to a WooCommerce tax class slug.
+     *
+     * @since 1.0.0
+     * @param string $stockId
+     * @param array $data Reference to the WooCommerce payload
+     */
+    private function addTaxClass(string $stockId, array &$data): void
+    {
+        if (!$this->tableExists('item_tax_types')) {
+            return;
+        }
+
+        $result = $this->db->query(sprintf(
+            "SELECT t.name AS tax_type_name
+             FROM %s sm
+             JOIN %s t ON sm.tax_type_id = t.id
+             WHERE sm.stock_id = '%s'
+             LIMIT 1",
+            $this->getTableName('stock_master'),
+            $this->getTableName('item_tax_types'),
+            $this->db->escape($stockId)
+        ));
+
+        if (empty($result[0]['tax_type_name'])) {
+            return;
+        }
+
+        $name = strtolower((string)$result[0]['tax_type_name']);
+        $name = str_replace([' ', '_'], '-', $name);
+
+        // Map FA tax type names to WooCommerce tax class slugs.
+        // WooCommerce accepts: '', 'standard', 'reduced-rate', 'zero-rate'
+        $validClasses = ['standard', 'reduced-rate', 'zero-rate'];
+        if (in_array($name, $validClasses, true)) {
+            $data['tax_class'] = $name;
+        } elseif (strpos($name, 'zero') !== false) {
+            $data['tax_class'] = 'zero-rate';
+        } elseif (strpos($name, 'reduc') !== false) {
+            $data['tax_class'] = 'reduced-rate';
+        } else {
+            // Default to standard for any other tax type (e.g. "regular")
+            $data['tax_class'] = 'standard';
+        }
+    }
+
+    /**
      * Add product tags from the Stage 3 product_tags / product_tag_assignments
      * tables. WooCommerce accepts {name} objects and auto-creates the tag if
      * it does not exist yet.
      *
      * @since 1.0.0
+     * @BABOK REQ-ARCH-008 ProductExportService exports products to WooCommerce
      * @param string $stockId
      * @param array $data Reference to the WooCommerce payload
-     */    /**
-     * @since 1.0.0
-     * @BABOK REQ-ARCH-008 ProductExportService exports products to WooCommerce
      */
 
     private function addTags(string $stockId, array &$data): void
@@ -390,6 +443,59 @@ class ProductExportService
     }
     
     /**
+     * Determine whether FA_ProductAttributes is active for this request.
+     *
+     * FA_ProductAttributes does not drop its tables on deactivation, so schema
+     * presence alone cannot distinguish "installed" from "active". Prefer the
+     * runtime hooks class / extension registry, and fall back to schema presence
+     * only when no registry information is available (CLI/unit tests).
+     *
+     * @return bool
+     */
+    public function isProductAttributesActive(): bool
+    {
+        if ($this->productAttributesActive !== null) {
+            return $this->productAttributesActive;
+        }
+
+        // Primary: ask FA_ProductAttributes via the capability contract.
+        // hook_invoke_first() only calls hooks classes for active extensions,
+        // so an inactive FA_PA simply never responds.
+        if (function_exists('hook_invoke_first')) {
+            $data = [];
+            $response = hook_invoke_first('respondToCapabilityRequest', $data, [
+                'request' => 'has:product_attributes',
+            ]);
+            if ($response !== null
+                && isset($data['module'])
+                && $data['module'] === 'FA_ProductAttributes'
+            ) {
+                return (bool)($data['has_capability'] ?? false);
+            }
+        }
+
+        // Fallback: class_exists / installed_extensions / table presence.
+        if (class_exists('hooks_FA_ProductAttributes', false)) {
+            return true;
+        }
+
+        if (isset($GLOBALS['installed_extensions']) && is_array($GLOBALS['installed_extensions'])) {
+            foreach ($GLOBALS['installed_extensions'] as $extension) {
+                if (!is_array($extension)) {
+                    continue;
+                }
+                $name = $extension['name'] ?? $extension['package'] ?? '';
+                if ($name === 'FA_ProductAttributes' || $name === 'ksf_FA_ProductAttributes') {
+                    return !empty($extension['active']);
+                }
+            }
+            return false;
+        }
+
+        return $this->productHierarchyTableExists();
+    }
+
+    /**
      * Check if product_hierarchy table exists
      */    /**
      * @since 1.0.0
@@ -410,12 +516,49 @@ class ProductExportService
 
     private function addProductIdentifiers(string $stockId, array &$data): void
     {
+        // First try FA_ProductAttributes hooks responder, which uses proper
+        # lookup joins between product_identifiers and product_identifier_lookups.
+        if (function_exists('hook_invoke_first')) {
+            $hookData = ['stock_id' => $stockId];
+            $response = hook_invoke_first('get_product_identifiers', $hookData);
+            if ($response !== null && is_array($response)) {
+                if (!empty($ids['upc'])) {
+                    $data['meta_data'][] = ['key' => '_upc', 'value' => $ids['upc']];
+                }
+                if (!empty($ids['ean'])) {
+                    $data['meta_data'][] = ['key' => '_ean', 'value' => $ids['ean']];
+                }
+                if (!empty($ids['gtin'])) {
+                    $data['meta_data'][] = ['key' => '_gtin', 'value' => $ids['gtin']];
+                }
+
+                # Brand / manufacturer maps to WooCommerce's brands field.
+                # WooCommerce requires brand term IDs, so we look up or create
+                # the brand via the WooCommerce Brands API.
+                if (!empty($ids['brand'])) {
+                    $brandId = $this->getOrCreateBrand($ids['brand']);
+                    if ($brandId !== null) {
+                        $data['brands'] = [['id' => $brandId]];
+                    }
+                }
+                return;
+            }
+        }
+
+        # Fallback: read directly from product_identifiers, joining
+        # product_identifier_lookups to validate brand/manufacturer names.
         if (!$this->tableExists('product_identifiers')) {
             return;
         }
-        
+
         $result = $this->db->query(sprintf(
-            "SELECT * FROM %sproduct_identifiers WHERE stock_id = '%s'",
+            "SELECT i.*, l.name AS brand_lookup_name, l2.name AS manufacturer_lookup_name
+             FROM %sproduct_identifiers i
+             LEFT JOIN %sproduct_identifier_lookups l ON l.type = 'brand' AND l.name = i.brand
+             LEFT JOIN %sproduct_identifier_lookups l2 ON l2.type = 'manufacturer' AND l2.name = i.manufacturer
+             WHERE i.stock_id = '%s'",
+            $this->db->getPrefix(),
+            $this->db->getPrefix(),
             $this->db->getPrefix(),
             $this->db->escape($stockId)
         ));
@@ -432,7 +575,68 @@ class ProductExportService
             if (!empty($ids['gtin'])) {
                 $data['meta_data'][] = ['key' => '_gtin', 'value' => $ids['gtin']];
             }
+
+            # Brand / manufacturer maps to WooCommerce's brands field.
+            # Use the validated name from the lookup table if available,
+            # otherwise fall back to the denormalized value in product_identifiers.
+            $brandName = $ids['brand_lookup_name'] ?? $ids['brand'] ?? '';
+            if (!empty($brandName)) {
+                $brandId = $this->getOrCreateBrand($brandName);
+                if ($brandId !== null) {
+                    $data['brands'] = [['id' => $brandId]];
+                }
+            }
         }
+    }
+
+    /**
+     * Look up a WooCommerce brand by name, creating it if it does not exist.
+     * Returns the brand term ID or null on failure.
+     *
+     * @since 1.0.0
+     * @param string $brandName
+     * @return int|null
+     */
+    private function getOrCreateBrand(string $brandName): ?int
+    {
+        // Check local brand mapping table first
+        $syncDao = new \ksfraser\FrontAccounting\Woocommerce\Dao\SyncDao($this->db);
+        $cachedId = $syncDao->getBrandMapping($brandName);
+        if ($cachedId !== null) {
+            return $cachedId;
+        }
+
+        // Search for existing brand by name
+        $existing = $this->restClient->get('products/brands', ['search' => $brandName]);
+        if (!empty($existing) && isset($existing[0]['id'])) {
+            $brandId = (int)$existing[0]['id'];
+            $syncDao->saveBrandMapping($brandName, $brandId);
+            return $brandId;
+        }
+
+        // Create the brand
+        $slug = strtolower(preg_replace('/[^a-z0-9]+/', '-', trim($brandName)));
+        $slug = trim($slug, '-');
+
+        try {
+            $created = $this->restClient->post('products/brands', [
+                'name' => $brandName,
+                'slug' => $slug
+            ]);
+            if (!empty($created['id'])) {
+                $brandId = (int)$created['id'];
+                $syncDao->saveBrandMapping($brandName, $brandId);
+                return $brandId;
+            }
+        } catch (\Exception $e) {
+            $this->logger->error(sprintf(
+                'Failed to create WooCommerce brand "%s": %s',
+                $brandName,
+                $e->getMessage()
+            ));
+        }
+
+        return null;
     }
     
     /**
@@ -462,10 +666,10 @@ class ProductExportService
 
     private function determineProductType(array $faData): string
     {
-        $stockId = $faData['stock_id'];
-        
-        // Check if FA Product Attributes module is installed
-        if (!$this->productHierarchyTableExists()) {
+        $stockId = $faData['stock_id'] ?? '';
+
+        // When FA_ProductAttributes is inactive every product is exported simple.
+        if (!$this->isProductAttributesActive() || !$this->productHierarchyTableExists()) {
             return 'simple';
         }
         
@@ -523,38 +727,55 @@ class ProductExportService
 
     private function getProductAttributes(string $stockId): array
     {
-        $attributes = [];
-        
-        // Query FA Product Attributes module tables if they exist
-        if (!$this->productHierarchyTableExists()) {
-            return $attributes;
+        if (!$this->isProductAttributesActive() || !$this->productHierarchyTableExists()) {
+            return [];
         }
-        
+
+        // A variable product's attribute options live on its children. Include
+        // both direct parent assignments and assignments whose parent_stock_id
+        // points at this product, then collapse to one entry per attribute.
         $result = $this->db->query(
             sprintf(
                 "SELECT pa.*, c.code as category_code, v.value as value_label
                 FROM %s pa
                 JOIN %s c ON c.id = pa.category_id
                 JOIN %s v ON v.id = pa.value_id
-                WHERE pa.stock_id = '%s'
-                ORDER BY pa.sort_order",
+                WHERE pa.stock_id = '%s' OR pa.parent_stock_id = '%s'
+                ORDER BY c.sort_order, c.code, v.sort_order, v.slug",
                 $this->getTableName('product_attribute_assignments'),
                 $this->getTableName('product_attribute_categories'),
                 $this->getTableName('product_attribute_values'),
+                $this->db->escape($stockId),
                 $this->db->escape($stockId)
             )
         );
 
+        $grouped = [];
         foreach ($result as $attr) {
-            $attributes[] = [
-                'name' => $attr['category_code'] ?? $attr['attribute_name'] ?? 'Attribute',
-                'options' => isset($attr['value_label']) ? [$attr['value_label']] : explode(',', $attr['attribute_values'] ?? ''),
-                'visible' => true,
-                'variation' => true
-            ];
+            $name = $attr['category_code'] ?? $attr['attribute_name'] ?? 'Attribute';
+
+            if (!isset($grouped[$name])) {
+                $grouped[$name] = [
+                    'name' => $name,
+                    'options' => [],
+                    'visible' => true,
+                    'variation' => true,
+                ];
+            }
+
+            $options = isset($attr['value_label'])
+                ? [$attr['value_label']]
+                : explode(',', $attr['attribute_values'] ?? '');
+
+            foreach ($options as $option) {
+                $option = trim((string)$option);
+                if ($option !== '' && !in_array($option, $grouped[$name]['options'], true)) {
+                    $grouped[$name]['options'][] = $option;
+                }
+            }
         }
 
-        return $attributes;
+        return array_values($grouped);
     }
     /**
      * @since 1.0.0
@@ -586,10 +807,20 @@ class ProductExportService
     {
         $this->logger->info(sprintf('Exporting variable product %s', $parentSku));
 
-        // Get parent product data
+        // Get parent product data. FA keeps price in `prices` and quantity in
+        // `stock_moves`; stock_master has neither column.
         $parentData = $this->db->query(
             sprintf(
-                "SELECT * FROM %s WHERE stock_id = '%s'",
+                "SELECT sm.*,
+                        (SELECT p.price FROM %s p
+                         WHERE p.stock_id = sm.stock_id
+                         ORDER BY p.sales_type_id ASC LIMIT 1) AS price,
+                        (SELECT COALESCE(SUM(m.qty), 0) FROM %s m
+                         WHERE m.stock_id = sm.stock_id) AS instock
+                 FROM %s sm
+                 WHERE sm.stock_id = '%s'",
+                $this->getTableName('prices'),
+                $this->getTableName('stock_moves'),
                 $this->getTableName('stock_master'),
                 $this->db->escape($parentSku)
             )
@@ -603,9 +834,24 @@ class ProductExportService
         $parentData['product_type'] = 'variable';
         $wooParentData = $this->buildProductData($parentData);
 
-        // Create/update parent product
-        if (isset($parentData['woo_id']) && $parentData['woo_id']) {
-            $parentResult = $this->restClient->put('products/' . $parentData['woo_id'], $wooParentData);
+        // Create/update parent product. Check WooCommerce first for an
+        // existing product with this SKU so we PUT (update) instead of
+        // POST (create) on re-export, avoiding "duplicated SKU" errors.
+        // First check the local woo_id mapping, then fall back to querying
+        // WooCommerce by SKU.
+        $existingParentId = $parentData['woo_id'] ?? null;
+        if (!$existingParentId) {
+            $existingParent = $this->findProductBySku($parentData['sku'] ?? $parentSku);
+            $existingParentId = $existingParent && isset($existingParent['id'])
+                ? (int)$existingParent['id']
+                : null;
+        }
+
+        if ($existingParentId) {
+            $parentResult = $this->restClient->put(
+                'products/' . $existingParentId,
+                $wooParentData
+            );
         } else {
             $parentResult = $this->restClient->post('products', $wooParentData);
         }
@@ -749,9 +995,16 @@ class ProductExportService
         $this->logger->info('Starting export of all simple products');
 
         $sql = sprintf(
-            "SELECT stock_id, description, long_description, price, instock, weight
-             FROM %s
-             WHERE inactive = 0",
+            "SELECT sm.stock_id, sm.description, sm.long_description,
+                    (SELECT p.price FROM %s p
+                     WHERE p.stock_id = sm.stock_id
+                     ORDER BY p.sales_type_id ASC LIMIT 1) AS price,
+                    (SELECT COALESCE(SUM(m.qty), 0) FROM %s m
+                     WHERE m.stock_id = sm.stock_id) AS instock
+             FROM %s sm
+             WHERE sm.inactive = 0",
+            $this->getTableName('prices'),
+            $this->getTableName('stock_moves'),
             $this->getTableName('stock_master')
         );
         if ($limit > 0) {
@@ -765,6 +1018,23 @@ class ProductExportService
             try {
                 $wooData = $this->buildProductData($product);
                 if ($wooData['type'] !== 'simple') {
+                    continue;
+                }
+
+                // Check if product already exists in WooCommerce (by SKU).
+                // If it exists, update it (PUT); otherwise create it (POST).
+                $existing = $this->restClient->get(
+                    'products',
+                    ['sku' => $wooData['sku']]
+                );
+                if (!empty($existing) && isset($existing[0]['id'])) {
+                    $result = $this->restClient->put(
+                        'products/' . $existing[0]['id'],
+                        $wooData
+                    );
+                    if (isset($result['id'])) {
+                        $exported++;
+                    }
                     continue;
                 }
 
@@ -1037,18 +1307,24 @@ class ProductExportService
 
     public function productVariations(string $parentStockId): array
     {
-        if (!$this->productHierarchyTableExists()) {
+        if (!$this->isProductAttributesActive() || !$this->productHierarchyTableExists()) {
             return [];
         }
 
         $result = $this->db->query(sprintf(
-            "SELECT sm.stock_id, sm.description, sm.price, sm.instock,
-                    ph.sort_order
+            "SELECT sm.stock_id, sm.description,
+                    (SELECT p.price FROM %s p
+                     WHERE p.stock_id = sm.stock_id
+                     ORDER BY p.sales_type_id ASC LIMIT 1) AS price,
+                    (SELECT COALESCE(SUM(m.qty), 0) FROM %s m
+                     WHERE m.stock_id = sm.stock_id) AS instock
              FROM %s ph
              JOIN %s sm ON sm.stock_id = ph.child_stock_id
              WHERE ph.parent_stock_id = '%s'
                AND sm.inactive = 0
-             ORDER BY ph.sort_order",
+             ORDER BY ph.id",
+            $this->getTableName('prices'),
+            $this->getTableName('stock_moves'),
             $this->getTableName('product_hierarchy'),
             $this->getTableName('stock_master'),
             $this->db->escape($parentStockId)
@@ -1086,14 +1362,14 @@ class ProductExportService
 
     private function getVariationAttributes(string $stockId): array
     {
-        if (!$this->productHierarchyTableExists()) {
+        if (!$this->isProductAttributesActive() || !$this->productHierarchyTableExists()) {
             return [];
         }
 
         $result = $this->db->query(sprintf(
             "SELECT pac.code as attribute_name, pav.value as attribute_value
              FROM %s paa
-             JOIN %s pac ON pac.id = paa.attribute_category_id
+             JOIN %s pac ON pac.id = paa.category_id
              JOIN %s pav ON pav.id = paa.value_id
              WHERE paa.stock_id = '%s'
              ORDER BY pac.sort_order",
@@ -1258,7 +1534,7 @@ class ProductExportService
     {
         $this->logger->info('Starting export of all variable products');
 
-        if (!$this->productHierarchyTableExists()) {
+        if (!$this->isProductAttributesActive() || !$this->productHierarchyTableExists()) {
             return ['exported' => 0, 'failed' => 0, 'total' => 0];
         }
 

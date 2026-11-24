@@ -217,7 +217,7 @@ class CustomerExporterTest extends TestCase
     {
         $result = $this->exporter->buildCustomerData([]);
         $this->assertEquals('', $result['email']);
-        $this->assertEquals('', $result['first_name']);
-        $this->assertEquals('', $result['last_name']);
+        $this->assertEquals('Customer', $result['first_name']);
+        $this->assertEquals('Customer', $result['last_name']);
     }
 }

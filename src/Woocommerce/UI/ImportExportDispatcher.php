@@ -103,13 +103,16 @@ class ImportExportDispatcher
     private function exportProducts(array $params): array
     {
         $limit = (int)($params['limit'] ?? 0);
-        
-        if ($limit > 0) {
-            $result = $this->productExporter->exportAllSimpleProducts($limit);
-        } else {
-            $result = $this->productExporter->exportAllSimpleProducts();
+
+        $result = $this->productExporter->exportAllSimpleProducts($limit);
+
+        // Variable parents are separate from simple products; export them too
+        // so the UI/cron path honours FA_ProductAttributes.
+        $variable = $this->productExporter->exportAllVariableProducts();
+        if (!empty($variable['exported']) || !empty($variable['total'])) {
+            $result['variable'] = $variable;
         }
-        
+
         return $result;
     }
 

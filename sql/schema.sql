@@ -50,3 +50,12 @@ CREATE TABLE IF NOT EXISTS `0_woo_sync_log` (
     INDEX `idx_type_action` (`sync_type`, `action`),
     INDEX `idx_created` (`created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Brand mapping table (FA brand name -> WooCommerce brand term ID)
+CREATE TABLE IF NOT EXISTS `0_woo_brand_map` (
+    `brand_name` VARCHAR(128) NOT NULL,
+    `woo_brand_id` INT NOT NULL,
+    `last_synced` DATETIME DEFAULT NULL,
+    PRIMARY KEY (`brand_name`),
+    INDEX `idx_woo_brand` (`woo_brand_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
