@@ -38,14 +38,14 @@ require_once( 'class.woo_interface.php' );
 
 class woo_customer extends woo_interface {
 	var $id;	//	integer 	Unique identifier for the resource.  read-only
-	var $date_created;	//	date-time 	The date the customer was created, in the site’s timezone.  read-only
-	var $date_modified;	//	date-time 	The date the customer was last modified, in the site’s timezone.  read-only
+	var $date_created;	//	date-time 	The date the customer was created, in the siteï¿½s timezone.  read-only
+	var $date_modified;	//	date-time 	The date the customer was last modified, in the siteï¿½s timezone.  read-only
 	var $email;	//	string 	The email address for the customer.
 	var $first_name;	//	string 	Customer first name.
 	var $last_name;	//	string 	Customer last name.
-	var $username;	//	string 	Customer login name. Can be generated automatically from the customer’s email address if the option woocommerce_registration_generate_username is equal to yes
+	var $username;	//	string 	Customer login name. Can be generated automatically from the customerï¿½s email address if the option woocommerce_registration_generate_username is equal to yes
 	var $role;
-	var $password;	//	string 	Customer password. Can be generated automatically with wp_generate_password() if the “Automatically generate customer password” option is enabled, check the index meta for generate_password write-only
+	var $password;	//	string 	Customer password. Can be generated automatically with wp_generate_password() if the ï¿½Automatically generate customer passwordï¿½ option is enabled, check the index meta for generate_password write-only
 	var $last_order_id;	//string
 	var $last_order_date;	//datestamp
 /**/	var $last_order;	//	array 	Last order data. See Customer Last Order properties.  read-only
@@ -85,8 +85,8 @@ class woo_customer extends woo_interface {
 		$this->fields_array[] = array('name' => 'customer_id', 'type' => 'int(11)', 'auto_increment' => 'yes');
 		$this->fields_array[] = array('name' => 'updated_ts', 'type' => 'timestamp', 'null' => 'NOT NULL', 'default' => 'CURRENT_TIMESTAMP');
 		$this->fields_array[] = array('name' => 'id', 'type' => 'int(11)', 'comment' => 'WOOs id');
-		$this->fields_array[] = array('name' => 'created_at',	 	'type' => 'datetime', 	'comment' => 'The date the order was created, in the site’s timezone.  ' );
-		$this->fields_array[] = array('name' => 'modified_at',	 	'type' => 'datetime', 	'comment' => 'The date the order was last modified, in the site’s timezone.  ' );
+		$this->fields_array[] = array('name' => 'created_at',	 	'type' => 'datetime', 	'comment' => 'The date the order was created, in the siteï¿½s timezone.  ' );
+		$this->fields_array[] = array('name' => 'modified_at',	 	'type' => 'datetime', 	'comment' => 'The date the order was last modified, in the siteï¿½s timezone.  ' );
 		$this->fields_array[] = array('name' => 'email', 		'type' => 'varchar(64)', 'comment' => 'Email Address.  ' );
 		$this->fields_array[] = array('name' => 'first_name', 		'type' => 'varchar(64)', 'comment' => 'First Name.  ' );
 		$this->fields_array[] = array('name' => 'last_name', 		'type' => 'varchar(64)', 'comment' => 'Last Name.  ' );
@@ -109,75 +109,19 @@ class woo_customer extends woo_interface {
 		$this->table_details['index'][0]['columns'] = "first_name,last_name,email";
 		$this->table_details['index'][0]['keyname'] = "person-email";
 	}
-	function create_customer()
-	{
-		/*
-			curl -X POST https://example.com/wp-json/wc/v1/customers \
-			    -u consumer_key:consumer_secret \
-			    -H "Content-Type: application/json" \
-			    -d '{
-			  "email": "john.doe@example.com",
-			  "first_name": "John",
-			  "last_name": "Doe",
-			  "username": "john.doe",
-			  "billing": {
-			    "first_name": "John",
-			    "last_name": "Doe",
-			    "company": "",
-			    "address_1": "969 Market",
-			    "address_2": "",
-			    "city": "San Francisco",
-			    "state": "CA",
-			    "postcode": "94103",
-			    "country": "US",
-			    "email": "john.doe@example.com",
-			    "phone": "(555) 555-5555"
-			  },
-			  "shipping": {
-			    "first_name": "John",
-			    "last_name": "Doe",
-			    "company": "",
-			    "address_1": "969 Market",
-			    "address_2": "",
-			    "city": "San Francisco",
-			    "state": "CA",
-			    "postcode": "94103",
-			    "country": "US"
-			  }
-			}'
-					
-		 */
-		try {
-			// $client->customers->create( array( 'first_name' => 'John', 'last_name' => 'Galt' ) )
-			$response = $this->wc_client->customers->create( array( $this ) );
-			//print_r( $response );
-			$extractcount = $this->extract_data_objects( $response->orders );	//This builds a linked list.  Will need to walk it.
-		} catch ( WC_API_Client_Exception $e ) {
-			$msg = $e->getMessage();
-			$code = $e->getCode();
-			if ( $e instanceof WC_API_Client_HTTP_Exception ) {
-				switch( $code ) {
-				default:
-					echo "<br />" . __FILE__ . ":" . __LINE__ . ":Unhandled Error Code: " . $code . "<br />";
-					break;
-				}
-			//	echo "<br />" . __FILE__ . ":" . __LINE__ . "<br />";
-			//	print_r( $e->get_request() );
-			//	echo "<br />" . __FILE__ . ":" . __LINE__ . "<br />";
-			//	print_r( $e->get_response() );
-			}
-		}
-/*	
-		$this->build_data_array();
-		$this->build_json_data();
-		$this->woo_rest->set_content_type( "application/json" );
-		$response = $this->woo_rest->write2woo_json( $this->json_data, "POST" );
-		
-		display_notification( $response );
- */
-		$this->ll_walk_insert_fa();
-		return $extractcount;
-	}
+	/**
+	 * @deprecated Customer creation is now handled by ksf_FA_ImportStagingProcessing
+	 * (ISP module) via NativeResponder FaCustomerNative::CREATE_CUSTOMER.
+	 * WooCommerce should not create FA customers directly.
+	 * 
+	 * Removed: create_customer() previously called WooCommerce API customers->create()
+	 * then inserted into FA debtors. Customer creation is now the responsibility of
+	 * the Import Staging Processing module, which reviews staged customers and creates
+	 * FA debtors through the NativeResponder wrapper.
+	 */
+	// function create_customer() {
+	//     ...
+	// }
 	/*
 	 * Assuming the id is already set
 	 */
@@ -211,43 +155,18 @@ class woo_customer extends woo_interface {
 		$this->ll_walk_insert_fa();
 		return $extractcount;
 	}
-	function update_customer()
-	{
-		/*
-			curl -X PUT https://example.com/wp-json/wc/v1/customers/2 -u consumer_key:consumer_secret
-			    -H "Content-Type: application/json" 
-			    -d '{
-			  "first_name": "James",
-			  "billing": {
-			    "first_name": "James"
-			  },
-			  "shipping": {
-			    "first_name": "James"
-			  }
-			}'
-		 * 
-		 * */
-		try {
-			// $client->customers->update( $customer_id, array( 'first_name' => 'John', 'last_name' => 'Galt' ) )
-			$response = $this->wc_client->customers->update( $this->id, array( $this ) );
-			//print_r( $response );
-			$extractcount = $this->extract_data_objects( $response->orders );	//This builds a linked list.  Will need to walk it.
-		} catch ( WC_API_Client_Exception $e ) {
-			$msg = $e->getMessage();
-			$code = $e->getCode();
-			if ( $e instanceof WC_API_Client_HTTP_Exception ) {
-				switch( $code ) {
-				default:
-					echo "<br />" . __FILE__ . ":" . __LINE__ . ":Unhandled Error Code: " . $code . "<br />";
-					break;
-				}
-			//	echo "<br />" . __FILE__ . ":" . __LINE__ . "<br />";
-			//	print_r( $e->get_request() );
-			//	echo "<br />" . __FILE__ . ":" . __LINE__ . "<br />";
-			//	print_r( $e->get_response() );
-			}
-		}
-	}
+	/**
+	 * @deprecated Customer updates are now handled by ksf_FA_ImportStagingProcessing
+	 * (ISP module) via NativeResponder FaCustomerNative::UPDATE_CUSTOMER.
+	 * WooCommerce should not update FA customers directly.
+	 * 
+	 * Removed: update_customer() previously called WooCommerce API customers->update().
+	 * Customer updates are now the responsibility of the Import Staging Processing
+	 * module through the NativeResponder wrapper.
+	 */
+	// function update_customer() {
+	//     ...
+	// }
 	function list_customers()
 	{
 		/*
@@ -314,14 +233,14 @@ require_once( 'class.woo_interface.php' );
 
 class woo_customer extends woo_interface {
 	var $id;	//	integer 	Unique identifier for the resource.  read-only
-	var $date_created;	//	date-time 	The date the customer was created, in the site’s timezone.  read-only
-	var $date_modified;	//	date-time 	The date the customer was last modified, in the site’s timezone.  read-only
+	var $date_created;	//	date-time 	The date the customer was created, in the siteï¿½s timezone.  read-only
+	var $date_modified;	//	date-time 	The date the customer was last modified, in the siteï¿½s timezone.  read-only
 	var $email;	//	string 	The email address for the customer.
 	var $first_name;	//	string 	Customer first name.
 	var $last_name;	//	string 	Customer last name.
-	var $username;	//	string 	Customer login name. Can be generated automatically from the customer’s email address if the option woocommerce_registration_generate_username is equal to yes
+	var $username;	//	string 	Customer login name. Can be generated automatically from the customerï¿½s email address if the option woocommerce_registration_generate_username is equal to yes
 	var $role;
-	var $password;	//	string 	Customer password. Can be generated automatically with wp_generate_password() if the “Automatically generate customer password” option is enabled, check the index meta for generate_password write-only
+	var $password;	//	string 	Customer password. Can be generated automatically with wp_generate_password() if the ï¿½Automatically generate customer passwordï¿½ option is enabled, check the index meta for generate_password write-only
 	var $last_order_id;	//string
 	var $last_order_date;	//datestamp
 /**/	var $last_order;	//	array 	Last order data. See Customer Last Order properties.  read-only
@@ -361,8 +280,8 @@ class woo_customer extends woo_interface {
 		$this->fields_array[] = array('name' => 'customer_id', 'type' => 'int(11)', 'auto_increment' => 'yes');
 		$this->fields_array[] = array('name' => 'updated_ts', 'type' => 'timestamp', 'null' => 'NOT NULL', 'default' => 'CURRENT_TIMESTAMP');
 		$this->fields_array[] = array('name' => 'id', 'type' => 'int(11)', 'comment' => 'WOOs id');
-		$this->fields_array[] = array('name' => 'created_at',	 	'type' => 'datetime', 	'comment' => 'The date the order was created, in the site’s timezone.  ' );
-		$this->fields_array[] = array('name' => 'modified_at',	 	'type' => 'datetime', 	'comment' => 'The date the order was last modified, in the site’s timezone.  ' );
+		$this->fields_array[] = array('name' => 'created_at',	 	'type' => 'datetime', 	'comment' => 'The date the order was created, in the siteï¿½s timezone.  ' );
+		$this->fields_array[] = array('name' => 'modified_at',	 	'type' => 'datetime', 	'comment' => 'The date the order was last modified, in the siteï¿½s timezone.  ' );
 		$this->fields_array[] = array('name' => 'email', 		'type' => 'varchar(64)', 'comment' => 'Email Address.  ' );
 		$this->fields_array[] = array('name' => 'first_name', 		'type' => 'varchar(64)', 'comment' => 'First Name.  ' );
 		$this->fields_array[] = array('name' => 'last_name', 		'type' => 'varchar(64)', 'comment' => 'Last Name.  ' );
@@ -385,75 +304,19 @@ class woo_customer extends woo_interface {
 		$this->table_details['index'][0]['columns'] = "first_name,last_name,email";
 		$this->table_details['index'][0]['keyname'] = "person-email";
 	}
-	function create_customer()
-	{
-		/*
-			curl -X POST https://example.com/wp-json/wc/v1/customers \
-			    -u consumer_key:consumer_secret \
-			    -H "Content-Type: application/json" \
-			    -d '{
-			  "email": "john.doe@example.com",
-			  "first_name": "John",
-			  "last_name": "Doe",
-			  "username": "john.doe",
-			  "billing": {
-			    "first_name": "John",
-			    "last_name": "Doe",
-			    "company": "",
-			    "address_1": "969 Market",
-			    "address_2": "",
-			    "city": "San Francisco",
-			    "state": "CA",
-			    "postcode": "94103",
-			    "country": "US",
-			    "email": "john.doe@example.com",
-			    "phone": "(555) 555-5555"
-			  },
-			  "shipping": {
-			    "first_name": "John",
-			    "last_name": "Doe",
-			    "company": "",
-			    "address_1": "969 Market",
-			    "address_2": "",
-			    "city": "San Francisco",
-			    "state": "CA",
-			    "postcode": "94103",
-			    "country": "US"
-			  }
-			}'
-					
-		 */
-		try {
-			// $client->customers->create( array( 'first_name' => 'John', 'last_name' => 'Galt' ) )
-			$response = $this->wc_client->customers->create( array( $this ) );
-			//print_r( $response );
-			$extractcount = $this->extract_data_objects( $response->orders );	//This builds a linked list.  Will need to walk it.
-		} catch ( WC_API_Client_Exception $e ) {
-			$msg = $e->getMessage();
-			$code = $e->getCode();
-			if ( $e instanceof WC_API_Client_HTTP_Exception ) {
-				switch( $code ) {
-				default:
-					echo "<br />" . __FILE__ . ":" . __LINE__ . ":Unhandled Error Code: " . $code . "<br />";
-					break;
-				}
-			//	echo "<br />" . __FILE__ . ":" . __LINE__ . "<br />";
-			//	print_r( $e->get_request() );
-			//	echo "<br />" . __FILE__ . ":" . __LINE__ . "<br />";
-			//	print_r( $e->get_response() );
-			}
-		}
-/*	
-		$this->build_data_array();
-		$this->build_json_data();
-		$this->woo_rest->set_content_type( "application/json" );
-		$response = $this->woo_rest->write2woo_json( $this->json_data, "POST" );
-		
-		display_notification( $response );
- */
-		$this->ll_walk_insert_fa();
-		return $extractcount;
-	}
+	/**
+	 * @deprecated Customer creation is now handled by ksf_FA_ImportStagingProcessing
+	 * (ISP module) via NativeResponder FaCustomerNative::CREATE_CUSTOMER.
+	 * WooCommerce should not create FA customers directly.
+	 * 
+	 * Removed: create_customer() previously called WooCommerce API customers->create()
+	 * then inserted into FA debtors. Customer creation is now the responsibility of
+	 * the Import Staging Processing module, which reviews staged customers and creates
+	 * FA debtors through the NativeResponder wrapper.
+	 */
+	// function create_customer() {
+	//     ...
+	// }
 	/*
 	 * Assuming the id is already set
 	 */
@@ -487,43 +350,18 @@ class woo_customer extends woo_interface {
 		$this->ll_walk_insert_fa();
 		return $extractcount;
 	}
-	function update_customer()
-	{
-		/*
-			curl -X PUT https://example.com/wp-json/wc/v1/customers/2 -u consumer_key:consumer_secret
-			    -H "Content-Type: application/json" 
-			    -d '{
-			  "first_name": "James",
-			  "billing": {
-			    "first_name": "James"
-			  },
-			  "shipping": {
-			    "first_name": "James"
-			  }
-			}'
-		 * 
-		 * */
-		try {
-			// $client->customers->update( $customer_id, array( 'first_name' => 'John', 'last_name' => 'Galt' ) )
-			$response = $this->wc_client->customers->update( $this->id, array( $this ) );
-			//print_r( $response );
-			$extractcount = $this->extract_data_objects( $response->orders );	//This builds a linked list.  Will need to walk it.
-		} catch ( WC_API_Client_Exception $e ) {
-			$msg = $e->getMessage();
-			$code = $e->getCode();
-			if ( $e instanceof WC_API_Client_HTTP_Exception ) {
-				switch( $code ) {
-				default:
-					echo "<br />" . __FILE__ . ":" . __LINE__ . ":Unhandled Error Code: " . $code . "<br />";
-					break;
-				}
-			//	echo "<br />" . __FILE__ . ":" . __LINE__ . "<br />";
-			//	print_r( $e->get_request() );
-			//	echo "<br />" . __FILE__ . ":" . __LINE__ . "<br />";
-			//	print_r( $e->get_response() );
-			}
-		}
-	}
+	/**
+	 * @deprecated Customer updates are now handled by ksf_FA_ImportStagingProcessing
+	 * (ISP module) via NativeResponder FaCustomerNative::UPDATE_CUSTOMER.
+	 * WooCommerce should not update FA customers directly.
+	 * 
+	 * Removed: update_customer() previously called WooCommerce API customers->update().
+	 * Customer updates are now the responsibility of the Import Staging Processing
+	 * module through the NativeResponder wrapper.
+	 */
+	// function update_customer() {
+	//     ...
+	// }
 	function list_customers()
 	{
 		/*
