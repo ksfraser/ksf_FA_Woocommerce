@@ -1,0 +1,41 @@
+# UAT-WOO-006 — TESTPLAN REBUILD/Updates - New SIMPLE item
+
+@BABOK Related: (imported test — see relationships) — Mantis #0000152
+Status: Imported (open / open) — not executed
+Module: ksf_FA_Woocommerce
+Imported as: User Acceptance Test (Mantis type: IDEA)
+
+## Cases (from Mantis)
+
+On an existing site, create a NEW item in FA and submit to Woo.
+
+
+
+This test applies to Updates and Rebuild. It doesn't apply to 1st time since you can't create a new item in the middle of a new site standup (multiuser you could but after the launch of the send, it effectively becomes an update).
+
+
+
+Create New SIMPLE item.
+
+Send to Woo.
+
+Compare items between the two.
+
+## Relationships
+
+**Parent:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-005-testplan-rebuild-updates-new-item.md` ([#0000151](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=151))
+
+**Children:** _none_
+
+**Related:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-007-testplan-rebuild-updates-new-variable-item.md` ([#0000153](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=153)), `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-013-testplan-1st-rebuild-updates-send-simple-item.md` ([#0000159](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=159))
+
+## Source & traceability
+
+- **Mantis:** [#0000152](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=152) (project: FA-WooCommerce Integration)
+- **Import log:** [`ProjectDcs/MANTIS-IMPORT.md`](MANTIS-IMPORT.md)
+- **Doc:** `UAT-WOO-006-testplan-rebuild-updates-new-simple-item.md`
+- **Original Mantis status:** open / open
+
+## Definition of Done
+
+_All cases pass; to be defined/executed when promoted._
