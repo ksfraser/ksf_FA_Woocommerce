@@ -19,6 +19,7 @@ ATUM provides reports such as dollar value of stock on hand using Purchase Price
 **Children:** _none_
 
 **Related:** _none_
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-013-testplan-1st-rebuild-updates-send-simple-item.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-028-push-sales-prices-priority.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-042-push-standard-cost.md`
 
 ## Source & traceability
 

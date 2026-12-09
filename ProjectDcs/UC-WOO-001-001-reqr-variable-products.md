@@ -64,6 +64,7 @@ Need routine to push products (see simple product
 **Children:** `ksf_FA_Woocommerce/ProjectDcs/UC-WOO-001-002-reqr-variable-products-base-code.md` ([#0000164](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=164)), `ksf_FA_Woocommerce/ProjectDcs/UC-WOO-001-003-reqr-variable-products-attributes.md` ([#0000165](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=165)), `ksf_FA_Woocommerce/ProjectDcs/UC-WOO-001-004-reqr-variable-products-attributes-order-of-precedence.md` ([#0000166](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=166)), `ksf_FA_Woocommerce/ProjectDcs/UC-WOO-001-005-reqr-variable-products-generate-codes.md` ([#0000167](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=167)), `ksf_FA_Woocommerce/ProjectDcs/UC-WOO-001-006-reqr-variable-products-export-data-to-woocommerce.md` ([#0000168](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=168))
 
 **Related:** _none_
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-020-variable-product-base-code.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-021-attribute-and-valid-value-definition.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-022-attribute-order-of-precedence.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-023-generate-codes-and-placeholders.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-024-decompose-stock-id-export-json.md`
 
 ## Source & traceability
 

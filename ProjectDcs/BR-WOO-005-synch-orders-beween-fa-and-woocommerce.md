@@ -35,6 +35,7 @@ Orders downloaded must be associated to customers.
 **Children:** _none_
 
 **Related:** `ksf_FA_Woocommerce/ProjectDcs/BR-WOO-004-push-new-customer-contact-to-woocommerce.md` ([#0000189](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=189)), `ksf_FA_Common/ProjectDcs/BR-COM-003-trigger-integrations-upon-order-status-change.md` ([#0000193](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=193))
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-026-push-invoices-portal.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-032-two-way-order-sync.md`
 
 ## Source & traceability
 

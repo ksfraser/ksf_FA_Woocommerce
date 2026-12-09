@@ -32,6 +32,8 @@ Compare items between the two.
 **Children:** _none_
 
 **Related:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-007-testplan-rebuild-updates-new-variable-item.md` ([#0000153](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=153))
+**Use Cases:** `ksf_FA_Woocommerce/ProjectDcs/UC-WOO-001-006-reqr-variable-products-export-data-to-woocommerce.md`, `ksf_FA_Woocommerce/ProjectDcs/UC-WOO-001-003-reqr-variable-products-attributes.md`
+**Requirements tested:** BR-WOO-001
 
 ## Source & traceability
 

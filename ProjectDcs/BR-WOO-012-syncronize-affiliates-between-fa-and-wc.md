@@ -43,6 +43,7 @@ DO NOT push FA commissions earned amounts to WC. FA is record of source. (have c
 **Children:** _none_
 
 **Related:** _none_
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-035-affiliate-sync.md`
 
 ## Source & traceability
 

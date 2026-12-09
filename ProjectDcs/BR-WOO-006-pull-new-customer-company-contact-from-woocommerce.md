@@ -25,6 +25,7 @@ Pull new Customer Contact from WooCommerce.
 **Children:** _none_
 
 **Related:** `ksf_FA_Woocommerce/ProjectDcs/BR-WOO-004-push-new-customer-contact-to-woocommerce.md` ([#0000189](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=189))
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-031-pull-stage-customers.md`
 
 ## Source & traceability
 

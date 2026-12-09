@@ -48,6 +48,8 @@ Compare items between FA and WOO.
 **Children:** _none_
 
 **Related:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-006-testplan-rebuild-updates-new-simple-item.md` ([#0000152](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=152))
+**Use Cases:** `ksf_FA_Woocommerce/ProjectDcs/UC-WOO-001-006-reqr-variable-products-export-data-to-woocommerce.md`, `ksf_FA_Woocommerce/ProjectDcs/UC-WOO-036-maintain-product-links-and-woo-id.md`, `ksf_FA_Woocommerce/ProjectDcs/UC-WOO-043-maintain-stock-cost-and-price-accuracy.md`
+**Requirements tested:** BR-WOO-001, BR-WOO-002, BR-WOO-011, BR-WOO-022, BR-WOO-024, BR-WOO-025
 
 ## Source & traceability
 

@@ -28,6 +28,7 @@ Find duplicates/existing
 **Children:** _none_
 
 **Related:** `ksf_FA_Woocommerce/ProjectDcs/UC-WOO-001-003-reqr-variable-products-attributes.md` ([#0000165](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=165))
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-020-variable-product-base-code.md`
 
 ## Source & traceability
 

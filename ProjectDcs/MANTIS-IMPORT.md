@@ -1739,3 +1739,9 @@ Mantis source link and points back to this import log.
 | [#0002578](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=2578) | BR | [`BR-WOO-024-validate-stock-levels-and-pricing.md`](BR-WOO-024-validate-stock-levels-and-pricing.md) |
 | [#0002673](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=2673) | BR | [`BR-WOO-025-import-woocommerce-id-into-fa.md`](BR-WOO-025-import-woocommerce-id-into-fa.md) |
 | [#0003123](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=3123) | UC | [`UC-WOO-032-howto-tokenize-a-delimited-string-in-mysql.md`](UC-WOO-032-howto-tokenize-a-delimited-string-in-mysql.md) |
+
+## Archive / merges
+
+- Mantis #49 (`UC-WOO-027`) archived and merged into `BR-WOO-021` — Shipment tracking sync (two-way); Aftership module retained as an implementation option.
+- Mantis #83 (`UC-WOO-030`) archived and merged into `UC-WOO-029` — Variations must pass to WooCommerce; merged into the canonical variation-push use case.
+- Mantis #160 (`UAT-WOO-014`) archived and merged into `UAT-WOO-009` — Rebuild update of existing details; body identical to UAT-WOO-009.

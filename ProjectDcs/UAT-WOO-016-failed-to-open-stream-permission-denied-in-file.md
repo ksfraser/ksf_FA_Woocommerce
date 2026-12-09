@@ -32,6 +32,8 @@ fopen(/var/www/html/devel/fhs/frontaccounting/modules/ksf_modules_common/class.e
 **Children:** _none_
 
 **Related:** _none_
+**Use Cases:** `ksf_FA_Woocommerce/ProjectDcs/UC-WOO-001-006-reqr-variable-products-export-data-to-woocommerce.md`
+**Requirements tested:** BR-WOO-001
 
 ## Source & traceability
 

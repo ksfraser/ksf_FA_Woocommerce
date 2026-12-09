@@ -37,6 +37,7 @@ Ensure there is a way to map CSV fields to Table fields
 **Children:** _none_
 
 **Related:** _none_
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-001-testplan-woocommerce-fa-integration.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-002-testplan-woocommerce-fa-integration-rebuild.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-013-testplan-1st-rebuild-updates-send-simple-item.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-015-test-set-change-woo-id-for-stock-id-in-woo-table.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-043-csv-import-woo-id.md`
 
 ## Source & traceability
 

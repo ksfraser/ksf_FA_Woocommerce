@@ -23,6 +23,7 @@ Have a master table in FA that matches 1 for 1 the list of categories in FA to t
 **Children:** _none_
 
 **Related:** _none_
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-019-have-fa-push-new-categories-to-wc.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-040-pull-categories.md`
 
 ## Source & traceability
 

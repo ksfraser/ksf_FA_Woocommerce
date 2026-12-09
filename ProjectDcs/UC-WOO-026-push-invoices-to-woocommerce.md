@@ -32,6 +32,7 @@ Update CRM CASL details
 **Children:** _none_
 
 **Related:** _none_
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-026-push-invoices-portal.md`
 
 ## Source & traceability
 

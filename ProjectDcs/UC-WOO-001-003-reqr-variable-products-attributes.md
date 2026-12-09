@@ -24,6 +24,7 @@ Need a Screen for designating attributes (ie size) and valid values (small, medi
 **Children:** _none_
 
 **Related:** `ksf_FA_Woocommerce/ProjectDcs/UC-WOO-001-002-reqr-variable-products-base-code.md` ([#0000164](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=164))
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-008-testplan-rebuild-updates-new-variable-item-variation.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-021-attribute-and-valid-value-definition.md`
 
 ## Source & traceability
 

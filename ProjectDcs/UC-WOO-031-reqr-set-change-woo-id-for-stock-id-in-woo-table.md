@@ -20,6 +20,7 @@ Provide a UI to edit the woo_id for a given stock item
 **Children:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-015-test-set-change-woo-id-for-stock-id-in-woo-table.md` ([#0000162](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=162))
 
 **Related:** _none_
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-015-test-set-change-woo-id-for-stock-id-in-woo-table.md`
 
 ## Source & traceability
 

@@ -20,6 +20,7 @@ Need a screen and table for storing order of constructing multiple attributes in
 **Children:** _none_
 
 **Related:** _none_
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-022-attribute-order-of-precedence.md`
 
 ## Source & traceability
 

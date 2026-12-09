@@ -30,6 +30,8 @@ WC has image associated.
 **Children:** `ksf_FA_Woocommerce/ProjectDcs/UT-WOO-007-001-001-push-featured-image-to-woocommerce.md` ([#0000232](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=232))
 
 **Related:** _none_
+**Use Cases:** `ksf_FA_Woocommerce/ProjectDcs/UC-WOO-035-push-and-refresh-product-images.md`
+**Requirements tested:** BR-WOO-007, BR-WOO-008, BR-WOO-009, BR-WOO-010, FR-WOO-007-001
 
 ## Source & traceability
 

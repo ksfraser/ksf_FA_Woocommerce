@@ -23,6 +23,7 @@ Produce a CSV that Woo can import.
 **Children:** `ksf_FA_Woocommerce/ProjectDcs/BR-WOO-025-import-woocommerce-id-into-fa.md` ([#0002673](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=2673))
 
 **Related:** `ksf_FA_Square/ProjectDcs/BR-SQ-001-square-import-items-csv.md` ([#0002443](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=2443))
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-043-csv-import-woo-id.md`
 
 ## Source & traceability
 

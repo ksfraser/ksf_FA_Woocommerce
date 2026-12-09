@@ -44,6 +44,8 @@ Rebuild a site that has existing products we want to keep.
 **Children:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-005-testplan-rebuild-updates-new-item.md` ([#0000151](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=151))
 
 **Related:** _none_
+**Use Cases:** `ksf_FA_Woocommerce/ProjectDcs/UC-WOO-036-maintain-product-links-and-woo-id.md`, `ksf_FA_Woocommerce/ProjectDcs/UC-WOO-001-006-reqr-variable-products-export-data-to-woocommerce.md`
+**Requirements tested:** BR-WOO-001, BR-WOO-011, BR-WOO-025
 
 ## Source & traceability
 

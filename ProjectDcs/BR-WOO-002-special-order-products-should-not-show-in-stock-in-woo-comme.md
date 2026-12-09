@@ -31,6 +31,7 @@ Once we can indicate S/O, enhanve woo2woocommerce to set the status appropriatel
 **Children:** _none_
 
 **Related:** _none_
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-013-testplan-1st-rebuild-updates-send-simple-item.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-029-special-order-stock-status.md`
 
 ## Source & traceability
 

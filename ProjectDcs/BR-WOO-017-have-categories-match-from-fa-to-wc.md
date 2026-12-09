@@ -27,6 +27,7 @@ Have FA sync its category list to/from WC
 **Children:** `ksf_FA_Woocommerce/ProjectDcs/BR-WOO-018-have-fa-push-categories-to-wc.md` ([#0000237](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=237)), `ksf_FA_Woocommerce/ProjectDcs/BR-WOO-019-have-fa-pull-categories-from-wc.md` ([#0000238](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=238)), `ksf_FA_Woocommerce/ProjectDcs/BR-WOO-020-tag-products-with-secondary-categories.md` ([#0000239](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=239))
 
 **Related:** `ksf_FA_Sales/ProjectDcs/UC-SAL-002-daily-category-sale.md` ([#0000006](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=6)), `ksf_generate_catalogue/ProjectDcs/BR-GC-001-generate-catalogue.md` ([#0000041](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=41))
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-019-have-fa-push-new-categories-to-wc.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-039-push-categories.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-041-secondary-categories.md`
 
 ## Source & traceability
 

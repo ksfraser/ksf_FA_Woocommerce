@@ -1,3 +1,5 @@
+> **ARCHIVED — merged into [BR-WOO-021](ksf_FA_Woocommerce/ProjectDcs/BR-WOO-021-shipment-tracking-sync-data.md).** Mantis #49 — https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=49. Do not edit; see the canonical doc.
+
 # UC-WOO-027 — Shipment Tracking
 
 @BABOK Related: (standalone import — no BR ancestor) — imported from Mantis #0000049

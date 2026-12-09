@@ -33,6 +33,7 @@ Be able to launch a Picture Refresh for products.
 **Children:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-017-push-gallery-images-to-woocommerce.md` ([#0000233](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=233)), `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-018-push-featured-image-to-woocommerce.md` ([#0000234](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=234))
 
 **Related:** _none_
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-001-testplan-woocommerce-fa-integration.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-003-testplan-woocommerce-fa-integration-1st-use.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-004-testplan-woocommerce-fa-integration-update.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-009-testplan-update-item-modify-existing-details.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-010-testplan-update-item-change-photo.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-011-testplan-update-item-add-photo.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-012-testplan-update-item-delete-photo.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-017-push-gallery-images-to-woocommerce.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-018-push-featured-image-to-woocommerce.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-033-forced-image-refresh.md`, `ksf_FA_Woocommerce/ProjectDcs/UT-WOO-007-001-001-push-featured-image-to-woocommerce.md`
 
 ## Source & traceability
 

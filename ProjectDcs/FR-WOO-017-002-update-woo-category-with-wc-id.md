@@ -19,6 +19,7 @@ Upon successful push, update model_woo with WC ID of category.
 **Children:** _none_
 
 **Related:** `ksf_FA_Woocommerce/ProjectDcs/FR-WOO-017-001-have-fa-push-new-categories-to-wc.md` ([#0000242](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=242))
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-019-have-fa-push-new-categories-to-wc.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-039-push-categories.md`
 
 ## Source & traceability
 

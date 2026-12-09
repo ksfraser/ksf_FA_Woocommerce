@@ -16,6 +16,8 @@ Provide a UI to edit the woo_id for a given stock item
 **Children:** _none_
 
 **Related:** _none_
+**Use Cases:** `ksf_FA_Woocommerce/ProjectDcs/UC-WOO-031-reqr-set-change-woo-id-for-stock-id-in-woo-table.md`, `ksf_FA_Woocommerce/ProjectDcs/UC-WOO-036-maintain-product-links-and-woo-id.md`
+**Requirements tested:** BR-WOO-011, BR-WOO-025
 
 ## Source & traceability
 

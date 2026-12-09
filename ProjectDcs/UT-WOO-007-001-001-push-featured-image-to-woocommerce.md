@@ -29,6 +29,8 @@ WC has image associated.
 **Children:** _none_
 
 **Related:** _none_
+**Use Cases:** `ksf_FA_Woocommerce/ProjectDcs/UC-WOO-035-push-and-refresh-product-images.md`
+**Requirements tested:** BR-WOO-007, BR-WOO-008, BR-WOO-009, BR-WOO-010, FR-WOO-007-001
 
 ## Source & traceability
 

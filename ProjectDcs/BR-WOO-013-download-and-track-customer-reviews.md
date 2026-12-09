@@ -27,6 +27,7 @@ Have generic rating sort so we can see products that get bad reviews.
 **Children:** _none_
 
 **Related:** _none_
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-036-download-reviews.md`
 
 ## Source & traceability
 

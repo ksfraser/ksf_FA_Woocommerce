@@ -23,6 +23,7 @@ For each "New" product in FA being sent to WC, include images.
 **Children:** _none_
 
 **Related:** _none_
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-001-testplan-woocommerce-fa-integration.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-003-testplan-woocommerce-fa-integration-1st-use.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-004-testplan-woocommerce-fa-integration-update.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-009-testplan-update-item-modify-existing-details.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-010-testplan-update-item-change-photo.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-011-testplan-update-item-add-photo.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-012-testplan-update-item-delete-photo.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-017-push-gallery-images-to-woocommerce.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-018-push-featured-image-to-woocommerce.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-033-forced-image-refresh.md`, `ksf_FA_Woocommerce/ProjectDcs/UT-WOO-007-001-001-push-featured-image-to-woocommerce.md`
 
 ## Source & traceability
 

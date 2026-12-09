@@ -19,6 +19,7 @@ Products in FA can have 1 category.
 **Children:** `ksf_FA_Woocommerce/ProjectDcs/FR-WOO-017-001-have-fa-push-new-categories-to-wc.md` ([#0000242](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=242)), `ksf_FA_Woocommerce/ProjectDcs/FR-WOO-017-002-update-woo-category-with-wc-id.md` ([#0000243](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=243))
 
 **Related:** `ksf_suitecrm/ProjectDcs/BR-SCRM-004-have-fa-push-categories-to-suitecrm.md` ([#0000436](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=436))
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-019-have-fa-push-new-categories-to-wc.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-039-push-categories.md`
 
 ## Source & traceability
 

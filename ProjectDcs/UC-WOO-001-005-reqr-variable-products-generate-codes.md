@@ -22,6 +22,7 @@ Need a screen for generating product codes from attributes.
 **Children:** _none_
 
 **Related:** _none_
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-023-generate-codes-and-placeholders.md`
 
 ## Source & traceability
 

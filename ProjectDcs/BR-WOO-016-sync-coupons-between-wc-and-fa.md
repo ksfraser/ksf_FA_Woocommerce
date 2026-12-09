@@ -25,6 +25,7 @@ Apply the discount as a payment in FA. Associate to the Purchase (order).
 **Children:** _none_
 
 **Related:** _none_
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-038-coupon-sync.md`
 
 ## Source & traceability
 

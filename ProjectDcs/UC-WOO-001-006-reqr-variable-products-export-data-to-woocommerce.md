@@ -28,6 +28,7 @@ Need routine to push products (see simple product
 **Children:** _none_
 
 **Related:** _none_
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-001-testplan-woocommerce-fa-integration.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-002-testplan-woocommerce-fa-integration-rebuild.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-003-testplan-woocommerce-fa-integration-1st-use.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-004-testplan-woocommerce-fa-integration-update.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-005-testplan-rebuild-updates-new-item.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-006-testplan-rebuild-updates-new-simple-item.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-007-testplan-rebuild-updates-new-variable-item.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-008-testplan-rebuild-updates-new-variable-item-variation.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-009-testplan-update-item-modify-existing-details.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-013-testplan-1st-rebuild-updates-send-simple-item.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-016-failed-to-open-stream-permission-denied-in-file.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-024-decompose-stock-id-export-json.md`
 
 ## Source & traceability
 

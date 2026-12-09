@@ -37,7 +37,10 @@ Updates
 
 **Children:** _none_
 
-**Related:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-010-testplan-update-item-change-photo.md` ([#0000156](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=156)), `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-014-testplan-rebuild-update-item-modify-existing-details.md` ([#0000160](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=160))
+**Related:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-010-testplan-update-item-change-photo.md` ([#0000156](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=156)), `ksf_FA_Woocommerce/ProjectDcs/archive/UAT-WOO-014-testplan-rebuild-update-item-modify-existing-details.md` ([#0000160](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=160))
+**Use Cases:** `ksf_FA_Woocommerce/ProjectDcs/UC-WOO-001-006-reqr-variable-products-export-data-to-woocommerce.md`, `ksf_FA_Woocommerce/ProjectDcs/UC-WOO-035-push-and-refresh-product-images.md`
+**Requirements tested:** BR-WOO-001, BR-WOO-007, BR-WOO-008, BR-WOO-009, BR-WOO-010, FR-WOO-007-001
+**Supersedes:** `ksf_FA_Woocommerce/ProjectDcs/archive/UAT-WOO-014-testplan-rebuild-update-item-modify-existing-details.md` (Mantis #160 — https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=160); Rebuild update of existing details; body identical to UAT-WOO-009.
 
 ## Source & traceability
 

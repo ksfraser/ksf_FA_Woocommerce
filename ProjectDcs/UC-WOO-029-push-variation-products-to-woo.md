@@ -20,6 +20,7 @@ Code doesn't push variable products
 **Children:** _none_
 
 **Related:** _none_
+**Supersedes:** `ksf_FA_Woocommerce/ProjectDcs/archive/UC-WOO-030-variations.md` (Mantis #83 — https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=83); Variations must pass to WooCommerce; merged into the canonical variation-push use case.
 
 ## Source & traceability
 

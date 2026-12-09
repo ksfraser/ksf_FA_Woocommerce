@@ -26,6 +26,7 @@ Also should consider rules such as MAP pricing, published sales price must be gr
 **Children:** _none_
 
 **Related:** `ksf_FA_PriceBook/ProjectDcs/UC-PB-019-sales-price-module.md` ([#0000058](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=58))
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-028-push-sales-prices-priority.md`
 
 ## Source & traceability
 

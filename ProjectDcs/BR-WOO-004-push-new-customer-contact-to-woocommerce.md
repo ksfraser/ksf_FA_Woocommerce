@@ -23,6 +23,7 @@ This needs to occur whether native code or through REST API.
 **Children:** _none_
 
 **Related:** [#0000186](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=186) (external, not minted), [#0000187](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=187) (external, not minted), `ksf_FA_Woocommerce/ProjectDcs/BR-WOO-003-push-new-company-to-woocommerce.md` ([#0000188](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=188)), `ksf_FA_Common/ProjectDcs/BR-COM-002-export-companies-to-integrated-software.md` ([#0000190](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=190)), `ksf_FA_Woocommerce/ProjectDcs/BR-WOO-005-synch-orders-beween-fa-and-woocommerce.md` ([#0000192](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=192)), `ksf_FA_Woocommerce/ProjectDcs/BR-WOO-006-pull-new-customer-company-contact-from-woocommerce.md` ([#0000194](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=194))
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-030-push-company-contact.md`
 
 ## Source & traceability
 

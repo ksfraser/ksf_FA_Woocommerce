@@ -16,6 +16,8 @@ Products in FA can have 1 category. Categories can change, but do they often? FA
 **Children:** _none_
 
 **Related:** _none_
+**Use Cases:** `ksf_FA_Woocommerce/ProjectDcs/UC-WOO-041-synchronize-categories-and-tags.md`
+**Requirements tested:** BR-WOO-017, BR-WOO-018, BR-WOO-019, BR-WOO-020, FR-WOO-017-001, FR-WOO-017-002
 
 ## Source & traceability
 

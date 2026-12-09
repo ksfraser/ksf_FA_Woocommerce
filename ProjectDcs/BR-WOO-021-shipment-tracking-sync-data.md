@@ -37,6 +37,8 @@ Upload shipment info.
 **Children:** _none_
 
 **Related:** _none_
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-027-shipment-tracking-sync.md`
+**Supersedes:** `ksf_FA_Woocommerce/ProjectDcs/archive/UC-WOO-027-shipment-tracking.md` (Mantis #49 — https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=49); Shipment tracking sync (two-way); Aftership module retained as an implementation option.
 
 ## Source & traceability
 

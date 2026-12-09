@@ -31,6 +31,7 @@ Can we push updates on items that are wrong?
 **Children:** _none_
 
 **Related:** _none_
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-013-testplan-1st-rebuild-updates-send-simple-item.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-028-push-sales-prices-priority.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-044-validate-stock-and-price.md`
 
 ## Source & traceability
 

@@ -28,6 +28,8 @@ Compare items between the two.
 **Children:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-006-testplan-rebuild-updates-new-simple-item.md` ([#0000152](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=152)), `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-007-testplan-rebuild-updates-new-variable-item.md` ([#0000153](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=153)), `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-008-testplan-rebuild-updates-new-variable-item-variation.md` ([#0000154](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=154))
 
 **Related:** _none_
+**Use Cases:** `ksf_FA_Woocommerce/ProjectDcs/UC-WOO-001-006-reqr-variable-products-export-data-to-woocommerce.md`
+**Requirements tested:** BR-WOO-001
 
 ## Source & traceability
 

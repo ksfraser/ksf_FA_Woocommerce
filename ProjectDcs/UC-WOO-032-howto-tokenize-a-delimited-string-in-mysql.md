@@ -92,6 +92,7 @@ END
 **Children:** _none_
 
 **Related:** _none_
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-025-tokenizer-integrity.md`
 
 ## Source & traceability
 

@@ -27,6 +27,7 @@ Have a table where secondary categories can be tagged against a product.
 **Children:** _none_
 
 **Related:** _none_
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-019-have-fa-push-new-categories-to-wc.md`, `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-041-secondary-categories.md`
 
 ## Source & traceability
 

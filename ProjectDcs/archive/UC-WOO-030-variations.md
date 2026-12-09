@@ -1,3 +1,5 @@
+> **ARCHIVED — merged into [UC-WOO-029](ksf_FA_Woocommerce/ProjectDcs/UC-WOO-029-push-variation-products-to-woo.md).** Mantis #83 — https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=83. Do not edit; see the canonical doc.
+
 # UC-WOO-030 — Variations
 
 @BABOK Related: (standalone import — no BR ancestor) — imported from Mantis #0000083

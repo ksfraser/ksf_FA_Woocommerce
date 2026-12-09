@@ -19,6 +19,7 @@ Download WC payment records and apply as customer payments in FA.
 **Children:** _none_
 
 **Related:** _none_
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-037-download-payments.md`
 
 ## Source & traceability
 

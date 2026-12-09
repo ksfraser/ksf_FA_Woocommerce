@@ -21,6 +21,7 @@ Customers can have multiple branches in FA. They can have multiple ship to addre
 **Children:** _none_
 
 **Related:** _none_
+**Tests:** `ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-031-pull-stage-customers.md`
 
 ## Source & traceability
 

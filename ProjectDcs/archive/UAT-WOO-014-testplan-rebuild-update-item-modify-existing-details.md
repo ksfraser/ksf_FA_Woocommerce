@@ -1,3 +1,5 @@
+> **ARCHIVED — merged into [UAT-WOO-009](ksf_FA_Woocommerce/ProjectDcs/UAT-WOO-009-testplan-update-item-modify-existing-details.md).** Mantis #160 — https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=160. Do not edit; see the canonical doc.
+
 # UAT-WOO-014 — TESTPLAN REBUILD Update Item - Modify Existing details
 
 @BABOK Related: (imported test — see relationships) — Mantis #0000160
