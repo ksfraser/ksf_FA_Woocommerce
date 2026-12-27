@@ -249,10 +249,22 @@ class hooks_ksf_FA_Woocommerce extends hooks
         try {
             $result = $listener->sync($stockId, $event);
             if ($result['status'] === 'failed') {
-                error_log('ksf_FA_Woocommerce: item_' . $event . ' sync failed for ' . $stockId . ': ' . $result['reason']);
+                if (function_exists('hook_invoke_all')) {
+                    hook_invoke_all('ksf_log', [
+                        'module' => $this->module_name,
+                        'level' => 'error',
+                        'message' => 'ksf_FA_Woocommerce: item_' . $event . ' sync failed for ' . $stockId . ': ' . $result['reason'],
+                    ]);
+                }
             }
         } catch (\Throwable $e) {
-            error_log('ksf_FA_Woocommerce: item_' . $event . ' sync error for ' . $stockId . ': ' . $e->getMessage());
+            if (function_exists('hook_invoke_all')) {
+                hook_invoke_all('ksf_log', [
+                    'module' => $this->module_name,
+                    'level' => 'error',
+                    'message' => 'ksf_FA_Woocommerce: item_' . $event . ' sync error for ' . $stockId . ': ' . $e->getMessage(),
+                ]);
+            }
         }
     }
 
@@ -277,7 +289,13 @@ class hooks_ksf_FA_Woocommerce extends hooks
                 $services['productExporter']
             );
         } catch (\Throwable $e) {
-            error_log('ksf_FA_Woocommerce: failed to build item event listener: ' . $e->getMessage());
+            if (function_exists('hook_invoke_all')) {
+                hook_invoke_all('ksf_log', [
+                    'module' => $this->module_name,
+                    'level' => 'error',
+                    'message' => 'ksf_FA_Woocommerce: failed to build item event listener: ' . $e->getMessage(),
+                ]);
+            }
             return null;
         }
     }
